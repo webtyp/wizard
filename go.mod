@@ -7,4 +7,4 @@ require (
 	webtyp.com/fmt v1.0.2
 )
 
-require webtyp.com/lang v0.1.24
+require webtyp.com/lang v0.1.25
