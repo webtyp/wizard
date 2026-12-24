@@ -55,7 +55,7 @@ steps := []*wizard.Step{
 }
 
 // 3. Run wizard
-wiz := wizard.New(func(ctx *context.Context) { println("Done!") }, &MyModule{Steps: steps})
+wiz := wizard.New("MyWizard", func(ctx *context.Context) { println("Done!") }, &MyModule{Steps: steps})
 wiz.Change("new-project")
 ```
 

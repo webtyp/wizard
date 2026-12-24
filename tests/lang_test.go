@@ -17,7 +17,7 @@ func TestLangCancelTranslated(t *testing.T) {
 	lang.OutLang("es")
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	var captured []string
 	w.SetLog(func(msgs ...any) {
@@ -52,7 +52,7 @@ func TestLangMissingDictionaryEntry(t *testing.T) {
 	}
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	if w.Label() != "Unknown Label" {
 		t.Fatalf("expected 'Unknown Label', got %s", w.Label())
@@ -79,7 +79,7 @@ func TestSensitiveStepInsertedByNextFn(t *testing.T) {
 	}
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	var captured []string
 	w.SetLog(func(msgs ...any) {

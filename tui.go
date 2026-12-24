@@ -14,7 +14,7 @@ const (
 
 // Handler Interface (compatible with app's TUI expectations)
 
-func (w *Wizard) Name() string         { return w.stepMessage }
+func (w *Wizard) Name() string         { return w.name }
 func (w *Wizard) Label() string        { return w.label }
 func (w *Wizard) Value() string        { return w.currentValue }
 func (w *Wizard) WaitingForUser() bool { return w.waitingForUser }

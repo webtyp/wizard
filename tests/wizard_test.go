@@ -41,7 +41,7 @@ func TestWizardFlow(t *testing.T) {
 	}
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1, step2}}
-	w := wizard.New(onComplete, mod)
+	w := wizard.New("Test", onComplete, mod)
 
 	// Verification 1: Initial state
 	if w.Label() != "Project Name" {
@@ -89,7 +89,7 @@ func TestWizardErrorFlow(t *testing.T) {
 	}
 
 	mod := &MockModule{name: "ErrorTest", steps: []*wizard.Step{step1, step2}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	// 1. Test Error = stay on step
 	w.Change("trigger crash")
@@ -104,5 +104,13 @@ func TestWizardErrorFlow(t *testing.T) {
 	w.Change("ok")
 	if w.Label() != "Success Step" {
 		t.Errorf("expected to move to Success Step, got %s", w.Label())
+	}
+}
+
+// The name is the key a remote TUI sends the typed value with (webtyp/app daemon): an empty one drops it.
+func TestNew_TheWizardAnswersToItsName(t *testing.T) {
+	w := wizard.New("DeploySecrets", nil, &MockModule{name: "Steps"})
+	if w.Name() != "DeploySecrets" {
+		t.Fatalf("Name() = %q, want the name given to New", w.Name())
 	}
 }

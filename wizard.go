@@ -32,7 +32,7 @@ type Wizard struct {
 	lastShownStepIdx int
 
 	// TUI state
-	stepMessage    string
+	name           string // the handler name: the key a remote TUI sends the typed value with, unique per wizard
 	label          string
 	currentValue   string
 	waitingForUser bool
@@ -41,8 +41,9 @@ type Wizard struct {
 	sources    []StepSource
 }
 
-// New creates a wizard from items that provide steps.
-func New(onComplete func(ctx *context.Context), sources ...StepSource) *Wizard {
+// New creates a wizard named name from items that provide steps. The name is the key the daemon dispatches a remote
+// TUI's typed value with: give each wizard of a tab its own, e.g. "DeploySecrets".
+func New(name string, onComplete func(ctx *context.Context), sources ...StepSource) *Wizard {
 	var iSteps []orchestratorStep
 
 	for _, source := range sources {
@@ -58,7 +59,7 @@ func New(onComplete func(ctx *context.Context), sources ...StepSource) *Wizard {
 		currentStepIdx:   0,
 		lastShownStepIdx: -1,
 		onComplete:       onComplete,
-		stepMessage:      "",
+		name:             name,
 		sources:          sources,
 	}
 	// Initializing step 0 does NOT trigger OnShow automatically because

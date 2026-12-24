@@ -23,7 +23,7 @@ func TestWizardNextFnAddsSteps(t *testing.T) {
 	}
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1, step2}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	if w.Label() != "Step 1" {
 		t.Errorf("Expected Step 1, got %s", w.Label())
@@ -66,7 +66,7 @@ func TestWizardNextFnErrorNoInsert(t *testing.T) {
 	}
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1, step2}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	w.Change("err")
 
@@ -97,7 +97,7 @@ func TestWizardNextFnFalseNoInsert(t *testing.T) {
 	}
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1, step2}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	w.Change("val")
 
@@ -126,7 +126,7 @@ func TestWizardNextFnNil(t *testing.T) {
 	onComplete := func(ctx *context.Context) { completedCount++ }
 
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1, step2}}
-	w := wizard.New(onComplete, mod)
+	w := wizard.New("Test", onComplete, mod)
 
 	w.Change("val1")
 

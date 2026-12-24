@@ -36,7 +36,7 @@ func TestWizardSensitiveReflectsCurrentStep(t *testing.T) {
 		OnInputFn: func(input string, ctx *context.Context) (bool, error) { return true, nil },
 	}
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1, step2}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	if w.Sensitive() {
 		t.Fatalf("wizard on step 1: Sensitive() = true, want false")
@@ -54,7 +54,7 @@ func TestWizardSensitiveFalseAfterCompletion(t *testing.T) {
 		OnInputFn: func(input string, ctx *context.Context) (bool, error) { return true, nil },
 	}
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	if !w.Sensitive() {
 		t.Fatalf("wizard on sensitive step: Sensitive() = false, want true")
@@ -72,7 +72,7 @@ func TestChangeMasksSensitiveStepInLog(t *testing.T) {
 		OnInputFn: func(input string, ctx *context.Context) (bool, error) { return true, nil },
 	}
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	var captured []string
 	w.SetLog(func(msgs ...any) {
@@ -106,7 +106,7 @@ func TestChangeLogsPlainStepNormally(t *testing.T) {
 		OnInputFn: func(input string, ctx *context.Context) (bool, error) { return true, nil },
 	}
 	mod := &MockModule{name: "Test", steps: []*wizard.Step{step1}}
-	w := wizard.New(nil, mod)
+	w := wizard.New("Test", nil, mod)
 
 	var captured []string
 	w.SetLog(func(msgs ...any) {
