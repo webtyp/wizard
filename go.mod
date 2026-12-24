@@ -7,6 +7,6 @@ require (
 	webtyp.com/fmt v1.0.2
 )
 
-require webtyp.com/lang v0.1.29
+require webtyp.com/lang v0.1.30
 
 require webtyp.com/js v0.1.15 // indirect
